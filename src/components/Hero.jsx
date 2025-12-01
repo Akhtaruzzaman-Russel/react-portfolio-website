@@ -2,7 +2,11 @@ import React from 'react'
 
 import profileImg from "../assets/akhtaruzzaman.jpg"
 
+import {motion} from 'framer-motion'
+import { fadeInUp, nameTagAnimation, transitions } from '../utils/animations'
+
 const Hero = () => {
+
   return (
     <div className='flex flex-col items-center justify-center min-h-[70vh] text-center'>
         
@@ -23,9 +27,17 @@ const Hero = () => {
 
                 {/* animated name tag*/}
 
-                <div className='absolute -rotate-12 -top-0 -right-28 z-30 bg-white text-black px-4 py-2 rounded-full shadow-lg'>
-                    <p className='text-sm font-medium'>Akhtaruzzaman Russel </p>
-                </div>
+                <motion.div 
+                initial={nameTagAnimation.initial}
+                animate = {nameTagAnimation.animate}
+                transition={nameTagAnimation.transition}
+                style={{
+                    transformOrigin: "center center"
+                }}
+
+                className='absolute -rotate-1 -top-0 -right-28 z-30 bg-gray-200 text-black px-4 py-2 rounded-full shadow-lg'>
+                    <p className='text-sm font-medium '>Zaman Russel 👋</p>
+                </motion.div>
 
 
             </div>
@@ -33,15 +45,27 @@ const Hero = () => {
 
 
         {/* heading or title */}
-        <h1 className='text-3xl md:text-5xl px-2 md:px-0 font-medium mb-4 max-w-xl'>
+        <motion.h1  
+
+        variants={fadeInUp}
+        initial="initial"
+        animate = "animate"
+        transition={{...transitions.default, delay:0.4}}
+        
+        className='text-3xl md:text-5xl px-2 md:px-0 font-medium mb-4 max-w-xl'>
             <span className='bg-gradient-to-r from-white via-gray-300 to-gray-500 text-transparent bg-clip-text'>Building Digital </span> <br/>
             <span className='bg-gradient-to-r from-gray-300 via-gray-400 to-gray-500 text-transparent bg-clip-text'> Products, Brands and </span><br/>
             <span className='bg-gradient-to-r from-gray-500 via-gray-600 to-gray-700 text-transparent bg-clip-text'>Experience </span>
-            </h1>
+            </motion.h1>
 
 
         {/* button */}
-        <button className='border border-gray-600 bg-[#1A1A1A] py-4 px-12 mt-8 text-gray-600 hover:border-gray-400 hover:text-white transition-colors rounded-full cursor-pointer'>Latest Shot</button>
+        <motion.button 
+        variants={fadeInUp}
+        initial="initial"
+        animate = "animate"
+        transition={{...transitions.default, delay:0.6}}
+        className='border border-gray-600 bg-[#1A1A1A] py-4 px-12 mt-8 text-gray-600 hover:border-gray-400 hover:text-white transition-colors rounded-full cursor-pointer'>Latest Shot</motion.button>
 
     </div>
   )
