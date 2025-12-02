@@ -1,9 +1,45 @@
 import React from 'react'
+import { LuHandshake } from 'react-icons/lu'
+import { motion } from 'framer-motion'
+import { fadeInUp, transitions } from './../utils/animations';
+
 
 const Contact = () => {
   return (
     <section className='py-32 px-4 md:px-6 bg-[#0F0F0F]/80'>
-        Contact
+      <div className='max-w-6xl mx-auto text-center'>
+
+        <motion.div 
+        variants={fadeInUp}
+        initial ="initial"
+        animate = "animate"
+        transition={{...transitions.default}}
+        className='mb-12'>
+          
+            <div className='size-24 mb-8 mx-auto bg-gray-900 flex items-center justify-center rounded-full'>
+              <LuHandshake  className='text-5xl text-gray-300'/>
+            </div>
+            
+            <h2 className='text-3xl md:text-4xl lg:text-5xl mb-10'>
+              <span className='bg-gradient-to-r from-white via-gray-300 to-gray-500 text-transparent bg-clip-text'>Tell Me about your next </span> 
+              <br className='md:block hidden '/>
+              <span className='bg-gradient-to-r from-white via-gray-400 to-gray-500 text-transparent bg-clip-text'> Project </span>
+            </h2>
+        </motion.div>
+
+        <motion.div 
+        variants={fadeInUp}
+        initial ="initial"
+        animate = "animate"
+        transition={{...transitions.default, delay: 0.2}}
+        
+        className='flex flex-wrap justify-center gap-4'>
+          <a href="mailto:zaman.russel911@gmail.com
+" className='bg-white text-black px-8 py-3 inline-flex items-center  rounded-full font-medium hover:bg-gray-200 transition-colors '>Email Me </a>
+          <a href="https://wa.me/+8801672095200" target='_blank' className='border border-gray-700 text-white px-8 py-3 inline-flex items-center  rounded-full font-medium hover:border-gray-500 transition-colors'>WhatsApp</a>
+        </motion.div>
+      </div>
+
         
     </section>
   )

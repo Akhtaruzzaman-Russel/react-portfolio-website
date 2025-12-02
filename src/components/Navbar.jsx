@@ -4,7 +4,9 @@ import { IoMailOutline } from "react-icons/io5";
 const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false)
   return (
-    <header className='flex justify-between items-center p-6 relative border border-gray-600 border-r-0 border-l-0'>
+    <header className='border border-gray-600 border-r-0 border-l-0'>
+
+      <div className=' max-w-7xl mx-auto flex justify-between items-center p-6 relative '>
 
             <div className='flex items-center gap-2'> 
                 <span className='p-2 bg-gray-800 rounded-full'><IoMailOutline className='text-white' /></span>
@@ -62,6 +64,10 @@ const Navbar = () => {
                 <div className='fixed md:hidden inset-0 bg-black/60 z-30' onClick={()=>setIsMenuOpen(false)}></div>
               )
             }
+
+      </div>
+
+
     </header>
   )
 }

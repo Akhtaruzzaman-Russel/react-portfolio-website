@@ -1,6 +1,7 @@
 import React from 'react'
 import { Outlet } from 'react-router'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 
 const App = () => {
   return (
@@ -11,7 +12,7 @@ const App = () => {
         <main className='my-3'>
           <Outlet />
         </main>
-        <footer> Footer</footer>
+        <Footer />
 
     </div>
   )
